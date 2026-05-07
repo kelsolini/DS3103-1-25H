@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportsWorld API</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>SportsWorld API Documentation</h1>
+    </header>
+
+    <main class="grid-12-column">
+    <section class="athlete-section lg-4 md-12 sm-12 xs-12">
+        <h1>Athlete:</h1>
+        <article>
+            <h1>Athlete datatype: </h1>
+            <p>Id: int</p>
+            <p>Name: string</p>
+            <p>Gender: string</p>
+            <p>Price: int</p>
+            <p>Image: string</p>
+            <p>PurchaseStatus: bool</p>
+        </sarticle>
+        <article>
+            <h1>Get all athletes: </h1>
+            <p>URL: http://localhost:5279/api/athlete</p>
+            <p>Response:</p>
+            <img src="images/sportsworld-api-images/getallathletes.png" alt="bilde av JSON">
+        </article>
+        <article>
+            <h1>Get athletes by id: </h1>
+            <p>URL: http://localhost:5279/api/athlete/GetById/{id}</p>
+            <p>Response:</p>
+            <img src="images/sportsworld-api-images/getathletebyid.png" alt="bilde av JSON">
+        </article>
+        <article>
+            <h1>Get athletes by name: </h1>
+            <p>URL: http://localhost:5279/api/athlete/GetByName/{name}</p>
+            <img src="images/sportsworld-api-images/getathletebyname-url.png" alt="bilde av JSON">
+            <p>Skriver ut alle athletes contains: "b"</p>
+            <img src="images/sportsworld-api-images/getathletebyname.png" alt="bilde av JSON">
+        </article>
+        <article>
+            <h1>Update athlete (PUT):</h1>
+            <p>URL: http://localhost:5279/api/athlete</p>
+            <h3>Request body (JSON):</h3>
+            <pre>
+        {
+            "id": 1,
+            "name": "New Name",
+            "gender": "M",
+            "price": 100,
+            "image": "newimage.png",
+            "purchaseStatus": true
+        }
+            </pre>
+            <p>Oppdaterer en eksisterende athlete basert på id, og returnerer redigert objekt</p>
+        </article>
+        <article>
+            <h1>Add new athlete (POST):</h1>
+            <p>URL: http://localhost:5279/api/athlete</p>
+            <h3>Request body (JSON):</h3>
+            <pre>
+        {
+            "name": "New Athlete",
+            "gender": "M",
+            "price": 120,
+            "image": "athlete.png",
+            "purchaseStatus": false
+        }
+            </pre>
+            <p>Oppretter en ny athlete. Returnerer 201 Created med den nye athlete.</p>
+        </article>
+        
+        <article>
+            <h1>Delete athlete (DELETE):</h1>
+            <p>URL: http://localhost:5279/api/athlete/{id}</p>
+            <p>Sletter en athlete basert på ID. Returnerer 204 No Content</p>
+        </article>
+    </section>
+    <!-- ATHLETE END -->
+
+    <section class="venue-section lg-4 md-12 sm-12 xs-12">
+        <h1>Venue documentation: </h1>
+        <article>
+            <h1>Venue datatype: </h1>
+            <p>Id: int</p>
+            <p>Name: string</p>
+            <p>Capacity: int</p>
+            <p>Image: string</p>
+        </article>
+        <article>
+            <h1>Get all venues: </h1>
+            <p>URL: http://localhost:5279/api/venue</p>
+            <p>Response:</p>
+            <img src="images/sportsworld-api-images/getallvenues.png" alt="bilde av JSON">
+        </article>
+        <article>
+            <h1>Get by id: </h1>
+            <p>URL: http://localhost:5279/api/venue/getbyid/{id}</p>
+            <p>Response:</p>
+            <img src="images/sportsworld-api-images/getvenuebyid.png" alt="bilde av JSON">
+        </article>
+        <article>
+            <h1>Get by capacity: </h1>
+            <p>URL: http://localhost:5279/api/venue/getbycapacity/{capacity}</p>
+            <p>Result:</p>
+            <img src="images/sportsworld-api-images/getvenuebycapacity.png" alt="bilde av JSON">
+            <p>Viser alle venues >= {capacity}</p>
+        </article>
+        <article>
+            <h1>Update venue (PUT): </h1>
+            <p>URL: http://localhost:5279/api/venue</p>
+            <p>Body (JSON):</p>
+            <pre>
+        {
+            "id": 1,
+            "name": "Oppdatert venue navn",
+            "capacity": 5000,
+            "image": "updatedimage.png"
+        }
+            </pre>
+            <p>Response: Ok + redigert objekt</p>
+        </article>
+        
+        <article>
+            <h1>Add new venue (POST): </h1>
+            <p>URL: http://localhost:5279/api/venue</p>
+            <p>Body (JSON):</p>
+            <pre>
+        {
+            "name": "New Venue",
+            "capacity": 3000,
+            "image": "newvenue.png"
+        }
+            </pre>
+            <p>Response: Created + oprettet objekt/p>
+        </article>
+        
+        <article>
+            <h1>Delete venue (DELETE): </h1>
+            <p>URL: http://localhost:5279/api/venue/{id}</p>
+            <p>Response: No Content vis velykket, Not Found vis objektet ikke eksisterer</p>
+        </article>
+    </section>
+    <!-- VENUE END -->
+
+    <section class="finance-section lg-4 md-12 sm-12 xs-12">
+        <h1>Finance documentation: </h1>
+
+        <article>
+            <h1>Finance datatype: </h1>
+            <p>MoneyLeft: int</p>
+            <p>NumberOfPurchases: int</p>
+            <p>MoneySpent: int</p>
+        </article>
+
+        <article>
+            <h1>Get finance (GET): </h1>
+            <p>URL: http://localhost:5279/api/finance</p>
+            <p>Response:</p>
+            <img src="images/sportsworld-api-images/finance-response.png" alt="finance JSON">
+            <p>Response: OK (200) viser finance. vis ingen rader eksisterer, så oprettes et default finance objekt.</p>
+        </article>
+
+        <article>
+            <h1>Update finance (PUT): </h1>
+            <p>URL: http://localhost:5279/api/finance</p>
+            <p>Body (JSON):</p>
+            <pre>
+        {
+            "moneyLeft": 2000,
+            "numberOfPurchases": 10,
+            "moneySpent": 1000
+        }
+            </pre>
+            <p>Response: No Content vis forespørsel er velykket</p>
+        </article>
+    </section>
+    <!-- FINANCE END -->
+
+    </main>
+
+    <footer><p>SportsWorldAPI</p></footer>
+</body>
+</html>

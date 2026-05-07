@@ -1,0 +1,100 @@
+body {
+    background-color: rgb(7, 7, 57);
+}
+
+header {
+    color: white;
+}
+
+img {
+    width: 200px;
+    height: auto;
+}
+
+section {
+    padding: 20px 0;
+    border-bottom: 2px solid #000000;
+    margin-bottom: 10px;
+}
+
+a {
+    text-decoration: none;
+}
+
+article {
+    border-bottom: 2px solid black;
+}
+
+section {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+footer {
+    color: white;
+    opacity: 65%;
+}
+
+/*  
+    ******************************
+    ******************************
+    ******************************
+    GRID GRID GRID GRID GRID GRID
+*/
+
+.grid-12-column {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+}
+
+/* 
+    EXTRA SMALL
+*/
+
+.xs-12 {
+    grid-column: auto / span 12;
+}
+
+/*
+    SMALL
+*/
+
+@media (width >= 768px) {
+    .sm-12 {
+        grid-column: auto / span 12;
+    }
+}
+
+/*
+     MEDIUM
+*/
+
+@media (width >= 992px){
+    .md-12{
+        grid-column: auto / span 12;
+    }
+
+}
+
+/*
+    LARGE
+*/
+
+@media (width >= 1200px){
+
+    .lg-4{
+        grid-column: auto / span 4;
+    }
+
+}
+
+/*
+    GRID END GRID END GRID END
+    ******************************
+    ******************************
+    ******************************
+*/
